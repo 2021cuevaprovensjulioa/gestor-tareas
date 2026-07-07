@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Tareas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Gestor de Tareas</h1>
+
+<form action="/agregar" method="POST">
+    <input type="text" name="nombre" placeholder="Escribí una tarea" required>
+    <button type="submit">Agregar</button>
+</form>
+
+{% if tareas %}
+<ul>
+{% for tarea in tareas %}
+    <li>
+        {% if tarea.completada %}
+            ✅ {{ tarea.nombre }}
+        {% else %}
+            {{ tarea.nombre }}
+            <a href="/completar/{{ loop.index0 }}">Completar</a>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No hay tareas.</p>
+{% endif %}
+
+</body>
+</html>
